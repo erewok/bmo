@@ -41,15 +41,15 @@ pub const CHEAT_SHEET: &str = r#"## BMO Quick Reference
   bmo comment list BMO-N --json | jq '.data[] | select(.body | startswith("HANDOFF:")) | .body'
 
 ### Comment Tags (prefix every agent comment with the appropriate tag)
-  BLOCKER:    — work cannot proceed without resolution (any agent)
-  CONCERN:    — should be addressed, not a hard stop (staff-engineer, ux-designer)
-  SUGGESTION: — optional improvement (staff-engineer)
-  APPROVED:   — review complete, change accepted (staff-engineer)
-  BUG:        — defect found with reproduction steps (qa-engineer)
-  VERIFIED:   — acceptance criteria confirmed passing (qa-engineer)
-  FINDING:    — information discovered during implementation (senior-engineer)
-  DECISION:   — approach chosen and rationale (senior-engineer)
-  HANDOFF:    — work complete, context for the next agent (any agent)"#;
+  BLOCKER:    — work cannot proceed without resolution (anyone)
+  CONCERN:    — should be addressed, not a hard stop (reviewers)
+  SUGGESTION: — optional improvement (reviewers)
+  APPROVED:   — review complete, change accepted (reviewers)
+  BUG:        — defect found; include reproduction steps (anyone)
+  VERIFIED:   — acceptance criteria confirmed passing (whoever ran the checks)
+  FINDING:    — information discovered while working (implementers)
+  DECISION:   — approach chosen and rationale (implementers)
+  HANDOFF:    — work complete, context for the next agent (anyone)"#;
 
 /// Resolve where to bootstrap/find the bmo project for `agent-init`.
 ///
@@ -382,6 +382,25 @@ mod tests {
         assert!(CHEAT_SHEET.contains("bmo next --parent BMO-E"));
         assert!(CHEAT_SHEET.contains("bmo create --title \"...\" --parent BMO-E"));
         assert!(CHEAT_SHEET.contains("HANDOFF:"));
+    }
+
+    /// bmo serves any agent team, so the cheat sheet describes comment tags by
+    /// generic roles. Team-specific names such as "staff-engineer" go stale when
+    /// a team renames its agents, and stale names mislead every agent session.
+    #[test]
+    fn cheat_sheet_names_no_team_specific_roles() {
+        for suffix in [
+            "-engineer",
+            "-architect",
+            "-reviewer",
+            "-designer",
+            "-manager",
+        ] {
+            assert!(
+                !CHEAT_SHEET.contains(suffix),
+                "cheat sheet names a team-specific role ending in {suffix}"
+            );
+        }
     }
 
     #[test]

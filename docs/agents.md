@@ -128,15 +128,18 @@ so other agents can scan comments efficiently:
 
 | Tag | Used by | Meaning |
 |-----|---------|---------|
-| `BLOCKER:` | any | Work cannot proceed without resolution |
-| `CONCERN:` | staff-engineer, ux-designer | Should be addressed; not a hard stop |
-| `SUGGESTION:` | staff-engineer | Optional improvement |
-| `APPROVED:` | staff-engineer | Review complete, change accepted |
-| `BUG:` | qa-engineer | Defect found; include reproduction steps |
-| `VERIFIED:` | qa-engineer | Acceptance criteria confirmed passing |
-| `FINDING:` | senior-engineer | Information discovered during implementation |
-| `DECISION:` | senior-engineer | Approach chosen and rationale |
-| `HANDOFF:` | any | Work complete, context for the next agent |
+| `BLOCKER:` | anyone | Work cannot proceed without resolution |
+| `CONCERN:` | reviewers | Should be addressed; not a hard stop |
+| `SUGGESTION:` | reviewers | Optional improvement |
+| `APPROVED:` | reviewers | Review complete, change accepted |
+| `BUG:` | anyone | Defect found; include reproduction steps |
+| `VERIFIED:` | whoever ran the checks | Acceptance criteria confirmed passing |
+| `FINDING:` | implementers | Information discovered while working |
+| `DECISION:` | implementers | Approach chosen and rationale |
+| `HANDOFF:` | anyone | Work complete, context for the next agent |
+
+The roles are generic so that the tags fit any agent team. The `bmo agent-init` cheat
+sheet prints the same list.
 
 ```bash
 bmo comment add BMO-7 --body "FINDING: the HTTP client also needs connection timeout handling. Needs a follow-up issue."

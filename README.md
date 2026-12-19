@@ -57,16 +57,17 @@ for supported options and matching rules.
 ## pi-code Integration
 
 If you use [pi-code](https://pi.dev), the `pi-bmo` extension integrates bmo natively
-into pi. This extension adds typed `bmo_*` tools that the LLM calls directly, in addition to a live board status widget, board
-state injected into every agent turn's context, and `/board` `/next` `/plan` slash commands.
+into pi. This extension adds typed `bmo_*` tools that the LLM calls directly, in addition to
+a live board status widget, board state added to the context of every prompt, and
+`/bmo-board` `/bmo-next` `/bmo-plan` slash commands (among others).
 
 ```bash
 pi install git:github.com/erewok/pi-bmo
 ```
 
-A companion pi-code extension, [bmo-dev-team](https://github.com/erewok/bmo-agent-setup), adds a
-full software development team of agents (staff-engineer, project-manager, senior-engineer,
-qa-engineer, ux-designer) that plans and executes work through `bmo`.
+A companion pi-code extension, [pi-bmo-agents](https://github.com/erewok/bmo-agent-setup), adds a
+full software development team of agents (staff-architect, staff-reviewer, project-manager,
+senior-engineer, ux-designer, code-quality, and others) that plans and executes work through `bmo`.
 
 ```bash
 pi install git:github.com/erewok/bmo-agent-setup
